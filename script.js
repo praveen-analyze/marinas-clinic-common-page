@@ -348,3 +348,20 @@ if (topicImage) {
   });
 }
 
+
+// ---------- Mobile nav toggle ----------
+const navToggle = document.querySelector('.nav-toggle');
+const siteNav = document.getElementById('siteNav');
+if (navToggle && siteNav) {
+  const setNav = open => {
+    siteNav.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    navToggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  };
+  navToggle.addEventListener('click', () => setNav(!siteNav.classList.contains('open')));
+  siteNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setNav(false)));
+  document.addEventListener('click', e => {
+    if (!siteNav.contains(e.target) && !navToggle.contains(e.target)) setNav(false);
+  });
+  window.addEventListener('resize', () => { if (window.innerWidth > 920) setNav(false); });
+}
